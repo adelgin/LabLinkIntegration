@@ -15,7 +15,7 @@ public class OrcidProvider extends AbstractScienceProvider<OrcidFullDataDto> {
     }
 
     @Override
-    protected OrcidFullDataDto assembleData(String orcidId) {
+    public OrcidFullDataDto assembleData(String orcidId) {
         var person = executeGet("/{orcid}/person", OrcidPersonDto.class, orcidId);
         var works = executeGet("/{orcid}/works", OrcidWorksDto.class, orcidId);
         return new OrcidFullDataDto(person, works);

@@ -5,6 +5,9 @@ import lombok.Data;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Класс содержащий полный профиль научного сотрудника с его организациями и научными работами
+ */
 @Data
 @Builder
 public class ScienceFullProfileDto {

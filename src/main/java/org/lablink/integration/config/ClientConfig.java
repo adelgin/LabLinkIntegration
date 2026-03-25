@@ -15,6 +15,14 @@ public class ClientConfig {
         return RestClient.builder()
                 .baseUrl("https://pub.orcid.org/v3.0")
                 .defaultHeader("Accept", "application/json")
+                .requestInterceptor((request, body, execution) -> {
+                    System.out.println("========================================");
+                    System.out.println("ACTUAL URL: " + request.getURI());
+                    System.out.println("HEADERS: " + request.getHeaders());
+                    System.out.println("========================================");
+
+                    return execution.execute(request, body);
+                })
                 .build();
     }
 
